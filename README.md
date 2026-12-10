@@ -22,7 +22,7 @@ This project applies **Deep Learning** to assist in Pneumonia detection using **
 
 2. **Model Development**  
    - Built a **custom CNN** as baseline  
-   - Fine-tuned **ResNet-18** (transfer learning) for improved accuracy  
+   - **ResNet-18** transfer learning: frozen ImageNet backbone, retrained classifier head, focal loss and class-balanced sampling  
 
 3. **Evaluation**  
    - Accuracy, Precision, Recall, F1-score  
@@ -38,10 +38,10 @@ This project applies **Deep Learning** to assist in Pneumonia detection using **
 
 | Model        | Accuracy | Recall (Normal) | Recall (Pneumonia) |
 |--------------|----------|-----------------|--------------------|
-| CNN (baseline) | ~74%    | 0.32            | 0.99               |
-| ResNet-18 (fine-tuned) | ~87% | 0.82 | 0.90 |
+| CNN (baseline) | 73.9%   | 0.32            | 0.99               |
+| ResNet-18 (transfer learning) | 89.3% | 0.90 | 0.89 |
 
-✨ The ResNet-18 model significantly improved **recall on Normal cases**, making it more reliable in practice.  
+✨ The ResNet-18 model significantly improved **recall on Normal cases**, making it more reliable in practice. Results are on the 624-image test set; note the official validation split has only 16 images, so checkpoint selection on it is noisy.  
 
 ---
 
